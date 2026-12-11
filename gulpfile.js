@@ -14,9 +14,10 @@ const avif = require('gulp-avif');
 
 function css( done ) {
     src('src/scss/app.scss')
+		.pipe( plumber() )
         .pipe( sourcemaps.init() )
-        .pipe( sass() )
-        .pipe( postcss([ autoprefixer(), cssnano() ]) )
+		.pipe( sass({ outputStyle: 'expanded' }) )
+		.pipe( postcss([ autoprefixer() ]) ) // Se quita cssnano()
         .pipe( sourcemaps.write('.'))
         .pipe( dest('build/css') )
 
