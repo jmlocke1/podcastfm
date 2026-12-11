@@ -1,25 +1,24 @@
 {
-  "name": "cafeteria",
+  "name": "podcastfm",
   "version": "1.0.0",
   "description": "Podcast App. CSS Grid, Flexbox, Gulp, SASS",
   "main": "index.js",
   "scripts": {
     "dev": "gulp"
   },
-  "author": "Juan De la torre @codigoconjuan",
+  "author": "Jmxevious",
   "license": "ISC",
   "devDependencies": {
-    "autoprefixer": "^10.3.1",
-    "cssnano": "^5.0.7",
-    "gulp": "^4.0.2",
-    "gulp-avif": "^1.0.1",
-    "gulp-imagemin": "^7.1.0",
-    "gulp-postcss": "^9.0.0",
-    "gulp-sass": "^5.0.0",
+    "autoprefixer": "^10.7.1",
+    "cssnano": "^10.1.1",
+    "gulp": "^5.0.1",
+    "gulp-plumber": "^1.2.1",
+    "gulp-postcss": "^10.0.0",
+    "gulp-sass": "^6.0.1",
     "gulp-sourcemaps": "^3.0.0",
-    "gulp-webp": "^4.0.1",
-    "postcss": "^8.3.6",
-    "sass": "^1.37.5"
+    "postcss": "^8.5.35",
+    "sass": "^1.109.0",
+    "sharp": "^0.35.6"
   },
   "browserslist": [
     "last 1 version",
