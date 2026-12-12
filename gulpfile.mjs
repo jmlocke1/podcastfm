@@ -1,5 +1,5 @@
 import gulp from 'gulp';
-const { src, dest, watch, parallel } = gulp;
+const { src, dest, watch, parallel, series } = gulp;
 
 // SHARP. Esta librería comprime y convierte todas las imágenes
 import fs from 'node:fs/promises';
@@ -24,41 +24,21 @@ export async function clearCache(done) {
 
 
 
+		// .pipe(postcss([autoprefixer(), cssnano() ])) // Descomentar cuando se quiera minificar el proyecto
 function css() {
 	return src('src/scss/app.scss')
-		.pipe(plumber())
+		.pipe(plumber({
+			errorHandler(err) {
+				console.error('\n[SASS ERROR]', err.message);
+				this.emit('end');
+			}
+		}))
 		.pipe(sourcemaps.init())
-		.pipe(sass({ outputStyle: 'expanded' })) // Para minificar el css, cambiar a compressed
-		// .pipe(postcss([autoprefixer(), cssnano() ])) // Descomentar cuando se quiera minificar el proyecto
-		.pipe(postcss([ autoprefixer() ]))
+		.pipe(sass({ outputStyle: 'expanded' }))
+		.pipe(postcss([autoprefixer()]))
 		.pipe(sourcemaps.write('.'))
 		.pipe(dest('build/css'));
 }
-
-// function imagenes() {
-// 	return src('src/img/**/*.{png,jpg,jpeg,svg}')
-// 		.pipe(plumber())
-// 		.pipe(cache(imagemin({ optimizationLevel: 3 })))
-// 		.pipe(dest('build/img'));
-// }
-
-// function versionWebp() {
-// 	return src('src/img/**/*.{png,jpg,jpeg}')
-// 		.pipe(plumber())
-// 		.pipe(webp())
-// 		.pipe(dest('build/img'));
-// }
-
-// function versionAvif() {
-// 	const opciones = {
-// 		quality: 50
-// 	};
-// 	return src('src/img/**/*.{png,jpg,jpeg}')
-// 		.pipe(plumber())
-// 		.pipe(avif(opciones))
-// 		.pipe(dest('build/img'));
-// }
-
 
 
 async function convertirAvif() {
@@ -189,10 +169,15 @@ async function optimizarRaster() {
 	await recorrer(origen);
 }
 
-function dev(done) {
+// function dev(done) {
+// 	watch('src/scss/**/*.scss', css);
+// 	watch('src/img/**/*', allImages);
+// 	done();
+// }
+
+function dev() {
 	watch('src/scss/**/*.scss', css);
 	watch('src/img/**/*', allImages);
-	done();
 }
 
 const allImages = parallel(optimizarRaster, convertirWebp, convertirAvif);
@@ -206,4 +191,4 @@ export {
 	allImages
 };
 
-export default parallel(allImages, css, dev);
+export default series(parallel(allImages, css), dev);
