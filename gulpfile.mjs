@@ -22,8 +22,6 @@ export async function clearCache(done) {
 	done();
 }
 
-
-
 		// .pipe(postcss([autoprefixer(), cssnano() ])) // Descomentar cuando se quiera minificar el proyecto
 function css() {
 	return src('src/scss/app.scss')
@@ -80,6 +78,7 @@ async function optimizarRaster() {
 			try {
 				if (ext === '.svg') {
 					await fs.copyFile(rutaCompleta, rutaSalida);
+					continue;
 				} else if (ext === '.jpg' || ext === '.jpeg') {
 					await sharp(rutaCompleta)
 						.jpeg({ quality: 80, mozjpeg: true })
@@ -113,8 +112,6 @@ async function optimizarRaster() {
 
 	await recorrer(origen);
 }
-
-
 
 function dev() {
 	watch('src/scss/**/*.scss', css);
