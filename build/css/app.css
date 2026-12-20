@@ -387,4 +387,22 @@ ul {
     margin: 0;
   }
 }
+.site-header .contenido-header {
+  margin-top: 10rem;
+}
+.site-header .contenido-header h1 {
+  color: #FFFFFF;
+  font-size: 4.5rem;
+}
+@media (min-width: 768px) {
+  .site-header .contenido-header h1 {
+    font-size: 6rem;
+    max-width: 50%;
+  }
+}
+@media (min-width: 1024px) {
+  .site-header .contenido-header h1 {
+    max-width: 40%;
+  }
+}
 /*# sourceMappingURL=app.css.map */
